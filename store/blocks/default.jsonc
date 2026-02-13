@@ -1,0 +1,108 @@
+{
+  "store.orderplaced": {
+    "blocks": ["order-placed"]
+  },
+
+  "store.account": {
+    "blocks": ["my-account"],
+    "parent": {
+      "challenge": "challenge.profile"
+    }
+  },
+
+  "store.login": {
+    "blocks": ["login-content#default"]
+  },
+
+  "login-content#default": {
+    "props": {
+      "isInitialScreenOptionOnly": false,
+      "defaultOption": 1,
+      "showPasswordVerificationIntoTooltip": true
+    }
+  },
+
+"product-summary.shelf": {
+  "children": [
+    "stack-layout#summary", // New: Wraps image + quickview button
+    "product-summary-name",
+    "product-rating-inline",
+    "product-summary-space",
+    "product-summary-price",
+    "product-summary-sku-selector",
+    "product-summary-space",
+    "product-summary-buy-button"
+  ]
+},
+
+"stack-layout#summary": {
+  "children": [
+    "product-summary-image",
+    "modal-trigger#quickview" 
+  ]
+},
+"modal-trigger#quickview": {
+  "children": [
+    "icon-expand", 
+    "modal-layout#quickview"
+  ],
+  "props": {
+    "blockClass": "quickview-trigger"
+  }
+},
+
+"modal-layout#quickview": {
+  "children": [
+    "modal-header#quickview",
+    "flex-layout.row#quickview-main"
+  ],
+  "props": {
+    "blockClass": "quickview-modal-container"
+  }
+},
+
+"modal-header#quickview": {
+  "props": {
+    "showCloseButton": true
+  }
+},
+
+"flex-layout.row#quickview-main": {
+  "children": [
+    "flex-layout.col#qv-left",
+    "flex-layout.col#qv-right"
+  ],
+  "props": {
+    "colGap": 6,
+    "paddingBottom": 6,
+    "paddingTop": 2
+  }
+},
+
+"flex-layout.col#qv-left": {
+  "children": ["product-images"]
+},
+
+"flex-layout.col#qv-right": {
+  "children": [
+    "product-summary-name",
+    "product-summary-brand",
+    "product-summary-price",
+    "product-summary-sku-selector",
+    "product-quantity",
+    "add-to-cart-button"
+  ],
+  "props": {
+    "verticalAlign": "middle",
+    "preventVerticalStretch": true,
+    "rowGap": 4
+  }
+},
+  "product-summary-image":{
+    "props":{
+      "showBadge": true,
+      "height": 300,
+      "maxHeight": 300
+    }
+  }
+}

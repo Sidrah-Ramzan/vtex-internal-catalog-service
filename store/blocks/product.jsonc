@@ -1,0 +1,180 @@
+{
+  "store.product": {
+    "children": [
+      "flex-layout.row#product-breadcrumb",
+      "flex-layout.row#product-main"
+         ]
+  },
+  //////////////////////////////////1
+  "flex-layout.row#product-breadcrumb": {
+    "props": {
+      "marginTop": 4
+    },
+    "children": ["breadcrumb"]
+  },
+  "breadcrumb": {
+    "props": {
+        "showOnMobile": true
+    }
+},
+////////////////////////////////////2
+ "flex-layout.row#product-main": {
+    "props": {
+      "colGap": 7,
+      "rowGap": 7,
+      "marginTop": 4,
+      "marginBottom": 7,
+      "paddingTop": 7,
+      "paddingBottom": 7
+    },
+    "children": ["flex-layout.col#product-image", "flex-layout.col#right-col"]
+  },
+///////////////////////////////////2.1 images on left
+"flex-layout.col#product-image": {
+    "props": {
+      "width": "60%",
+      "rowGap": 0
+    },
+    "children": ["product-images"]
+  },
+  "product-images": {
+    "props": {
+      "displayThumbnailsArrows": true
+    }
+  },
+  ///////////////////////////////////2.2 details on rigth
+  "flex-layout.col#right-col": {
+    "props": {
+      "preventVerticalStretch": true,
+      "rowGap": 0
+    },
+    "children": [
+      "product-name",
+  "product-brand",
+
+"flex-layout.row#selling-price-savings",
+    
+      "product-description",
+      //"product-selling-price#summary",
+      "product-separator",
+      "product-quantity",
+      "product-identifier.product",
+      "sku-selector",
+      "buy-button",
+      "shipping-simulator",
+      "share",
+      "product-specification"
+    ]
+  },
+
+
+
+
+
+
+
+
+
+
+  "product-identifier.product": {
+  "props": {
+    "label": "default", //'default' | 'custom' | 'hide'
+    "customLabel": "teste", // text if label is custom
+    "idField": "skuReferenceId" //'itemId' | 'productId' | 'productReference' | 'skuEan' | 'skuReferenceId'
+  }
+},
+"product-selling-price#summary": {
+  "props": {
+    "markers": [
+      "highlight"
+    ],
+    "blockClass": "summary",
+    "message": "Selling price: {sellingPriceValue}"
+  }
+}
+,
+"flex-layout.row#selling-price-savings": {
+  "props": {
+    "colGap": 2,                // Small gap between price and savings
+    "preserveLayoutOnMobile": true, 
+    "preventHorizontalStretch": true,
+    "blockClass": "priceRow"
+  },
+  "children": [
+    "product-price",
+    "product-price-savings"
+  ]
+},
+ "product-quantity": {
+    "props": {
+      "warningQuantityThreshold": 9999999,
+      "showUnit": true
+    }
+  },
+
+  "product-specification-group#table": {
+    "children": ["flex-layout.row#spec-group"]
+  },
+  "flex-layout.row#spec-group": {
+    "props": {
+      "blockClass": "productSpecificationGroup"
+    },
+    "children": ["flex-layout.col#spec-group"]
+  },
+  "flex-layout.col#spec-group": {
+    "children": ["flex-layout.row#spec-group-name", "product-specification"]
+  },
+  "flex-layout.row#spec-group-name": {
+    "props": {
+      "blockClass": "productSpecificationGroupName"
+    },
+    "children": ["product-specification-text#group"]
+  },
+  "product-specification": {
+    "children": ["flex-layout.row#spec-item"]
+  },
+  "flex-layout.row#spec-item": {
+    "props": {
+      "blockClass": "productSpecification"
+    },
+    "children": ["flex-layout.col#spec-name", "flex-layout.col#spec-value"]
+  },
+  "flex-layout.col#spec-name": {
+    "props": {
+      "blockClass": "productSpecificationName",
+      "width": {
+        "mobile": "50%",
+        "desktop": "25%"
+      }
+    },
+    "children": ["product-specification-text#specification"]
+  },
+  "flex-layout.col#spec-value": {
+    "props": {
+      "blockClass": "productSpecificationValue"
+    },
+    "children": ["product-specification-values"]
+  },
+  "product-specification-values": {
+    "children": ["product-specification-text#value"]
+  },
+  "product-specification-text#group": {
+    "props": {
+      "message": "{groupName}"
+    }
+  },
+  "product-specification-text#specification": {
+    "props": {
+      "message": "{specificationName}"
+    }
+  },
+  "product-specification-text#value": {
+    "props": {
+      "message": "{specificationValue}"
+    }
+  }
+
+
+
+
+}

@@ -1,0 +1,55 @@
+{
+  "stack": "nodejs",
+  "memory": 128,
+  "ttl": 10,
+  "timeout": 10,
+  "minReplicas": 2,
+  "maxReplicas": 4,
+  "routes": {
+    "hello": {
+      "path": "/_v/hello",
+      "public": true
+    },
+    "product": {
+      "path": "/_v/get-product-data",
+      "public": true
+    },
+    "brands": {
+      "path": "/_v/brands/:brand",
+      "public": true
+    },
+    "updateProduct": {
+      "path": "/_v/products/update/:id",
+      "public": true
+    },
+    "createProduct": {
+      "path": "/_v/products/create",
+      "public": true
+    },
+    "createBrand": {
+  "path": "/_v/brands/create",
+  "public": true
+},
+"deleteBrand": {
+  "path": "/_v/brands/delete/:brandId",
+  "public": true
+},
+"createSKU": {
+  "path": "/_v/skus/create",
+  "public": true
+},
+
+    "updateSKU": {
+      "path": "/_v/skus/update/:skuId",
+      "public": true
+    },
+    "uploadSKUImage": { 
+      "path": "/_v/skus/image/:skuId", 
+      "public": true },
+      
+    "deleteProduct": {
+      "path": "/_v/products/delete/:id",
+      "public": true
+    }
+  }
+}

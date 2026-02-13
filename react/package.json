@@ -1,0 +1,12 @@
+{
+  "name": "react-app",
+  "version": "1.0.0",
+  "dependencies": {
+    "react": "16.x",
+    "react-dom": "16.x"
+  },
+  "devDependencies": {
+    "@types/react": "16.x",
+    "@types/node": "12.x"
+  }
+}
